@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Data Education Policy Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f0f9ff; 
+            color: #0f172a;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Print Styles */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: white;
+            }
+            main {
+                margin: 0;
+                padding: 0;
+            }
+            section {
+                page-break-inside: avoid;
+                margin-bottom: 2rem;
+            }
+            .glass-card {
+                box-shadow: none;
+                border: 1px solid #e2e8f0;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-200 selection:text-cyan-900">
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-r from-slate-900 to-blue-900 text-white py-20 px-4 shadow-xl">
+        <div class="max-w-6xl mx-auto text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-cyan-500 text-xs font-bold tracking-wider mb-4 uppercase text-white">2026 Strategic Vision</span>
+            <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight">
+                데이터 교육의 대전환:<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-200">데이터 관리 & 거버넌스</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-blue-200 max-w-3xl mx-auto font-light">
+                분석 기술을 넘어 데이터의 신뢰성과 생애주기를 관리하는 <br class="hidden md:block">차세대 직업훈련 교육방침 보고서
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-12 space-y-24">
+
+        <!-- Section 1: Market Landscape -->
+        <section>
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">국내 데이터 산업 현황</h2>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                    2024년 기준 30조 원을 돌파한 한국 데이터 산업은 단순 구축을 넘어 관리 솔루션과 서비스 제공 중심으로 재편되고 있습니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <!-- KPI Cards -->
+                <div class="grid grid-cols-1 gap-6">
+                    <div class="glass-card rounded-2xl shadow-lg p-8 border-l-8 border-cyan-500 transform hover:-translate-y-1 transition duration-300">
+                        <h3 class="text-slate-500 font-bold uppercase tracking-wide text-sm mb-2">총 시장 규모</h3>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-5xl font-black text-slate-800">30.7</span>
+                            <span class="text-2xl font-bold text-slate-600">조 원</span>
+                        </div>
+                        <p class="text-green-600 font-bold mt-2 flex items-center">
+                            <span class="mr-1">▲</span> 연평균 5% 이상 성장
+                        </p>
+                    </div>
+                    <div class="glass-card rounded-2xl shadow-lg p-8">
+                        <h3 class="text-xl font-bold mb-4 text-slate-800 border-b pb-2">핵심 트렌드 3가지</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <span class="text-2xl mr-3">🤖</span>
+                                <div>
+                                    <span class="font-bold block text-slate-800">생성형 AI 확산</span>
+                                    <span class="text-sm text-slate-500">데이터 품질이 AI 성능의 척도</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-2xl mr-3">🛡️</span>
+                                <div>
+                                    <span class="font-bold block text-slate-800">거버넌스 강화</span>
+                                    <span class="text-sm text-slate-500">데이터 신뢰성 및 보안 필수</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-2xl mr-3">👨‍💻</span>
+                                <div>
+                                    <span class="font-bold block text-slate-800">고급 인력 수요</span>
+                                    <span class="text-sm text-slate-500">단순 오퍼레이터가 아닌 관리자</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Visualization: Industry Structure -->
+                <div class="glass-card rounded-2xl shadow-lg p-6 flex flex-col items-center justify-center">
+                    <h3 class="text-lg font-bold text-slate-700 mb-2">데이터 산업 구조 (구성비)</h3>
+                    <p class="text-sm text-slate-500 mb-6 text-center">솔루션 및 관리 영역의 중요성이 18%로 확대됨</p>
+                    <div class="chart-container">
+                        <canvas id="marketChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: The Gap Analysis -->
+        <section class="bg-white rounded-3xl shadow-xl p-8 md:p-12 overflow-hidden relative">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-500 to-cyan-400"></div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-900 mb-6">현행 교육의 한계와 과제</h2>
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        기존 교육은 엑셀이나 Power BI와 같은 <strong>'도구 활용'</strong>에만 치중되어 있습니다. 
+                        하지만 산업 현장은 분석 전 단계인 정제, 품질 관리, 거버넌스 역량을 요구합니다. 
+                        우리는 이 간극(Gap)을 메워야 합니다.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center p-4 bg-red-50 rounded-lg border border-red-100">
+                            <span class="text-2xl mr-4">⚠️</span>
+                            <div>
+                                <h4 class="font-bold text-red-800">기술 중심 매너리즘</h4>
+                                <p class="text-sm text-red-600">데이터 맥락 이해 없는 단순 기능 습득</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 bg-red-50 rounded-lg border border-red-100">
+                            <span class="text-2xl mr-4">🚫</span>
+                            <div>
+                                <h4 class="font-bold text-red-800">데이터 관리 역량 부재</h4>
+                                <p class="text-sm text-red-600">정제(Cleaning), 품질(QA) 교육 부족</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 bg-red-50 rounded-lg border border-red-100">
+                            <span class="text-2xl mr-4">📉</span>
+                            <div>
+                                <h4 class="font-bold text-red-800">낮은 현장 전이력</h4>
+                                <p class="text-sm text-red-600">가공된 예제 데이터 의존</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center justify-center">
+                    <h3 class="text-lg font-bold text-slate-700 mb-2 w-full text-center">교육 역량 vs 산업 요구 역량 비교</h3>
+                    <div class="chart-container">
+                        <canvas id="gapRadarChart"></canvas>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-4 text-center">
+                        * 파란색 영역(산업 요구)을 채우기 위해 교육 방향(붉은색 선)의 확장이 필요함
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: FAIR Principles -->
+        <section>
+            <div class="text-center mb-12">
+                <span class="text-blue-600 font-bold tracking-widest uppercase text-sm">New Standard</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mt-2">FAIR 원칙 기반 관리 체계</h2>
+                <p class="text-lg text-slate-600 max-w-3xl mx-auto mt-4">
+                    데이터의 가치는 공유와 재사용에서 나옵니다. 2026년 커리큘럼은 
+                    연구 및 실무 데이터 관리의 글로벌 표준인 FAIR 원칙을 중심으로 재설계됩니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- FAIR Definitions Cards -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-blue-500">
+                        <div class="text-3xl font-black text-blue-100 mb-2">F</div>
+                        <h4 class="font-bold text-slate-800">Findable</h4>
+                        <p class="text-sm text-slate-500 mt-1">메타데이터 표준화를 통한 검색 용이성 확보</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-cyan-500">
+                        <div class="text-3xl font-black text-cyan-100 mb-2">A</div>
+                        <h4 class="font-bold text-slate-800">Accessible</h4>
+                        <p class="text-sm text-slate-500 mt-1">권한 관리 및 접근 프로토콜 준수</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-indigo-500">
+                        <div class="text-3xl font-black text-indigo-100 mb-2">I</div>
+                        <h4 class="font-bold text-slate-800">Interoperable</h4>
+                        <p class="text-sm text-slate-500 mt-1">시스템 간 상호 운용 및 데이터 호환성</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-violet-500">
+                        <div class="text-3xl font-black text-violet-100 mb-2">R</div>
+                        <h4 class="font-bold text-slate-800">Reusable</h4>
+                        <p class="text-sm text-slate-500 mt-1">라이선스 명시 및 재현성 보장</p>
+                    </div>
+                </div>
+
+                <!-- Visualization: Curriculum Weight -->
+                <div class="glass-card rounded-2xl shadow-lg p-6 flex flex-col items-center justify-center">
+                    <h3 class="text-lg font-bold text-slate-700 mb-4">2026 커리큘럼 핵심 비중</h3>
+                    <div class="chart-container">
+                        <canvas id="fairChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Strategic Approach (No-Code Flow) -->
+        <section class="bg-slate-900 rounded-3xl shadow-2xl p-8 md:p-16 text-white">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">3대 차별화 전략</h2>
+                <p class="text-slate-300 max-w-2xl mx-auto">
+                    단순 이론 교육을 넘어, 실제 성과를 창출하고 현장에 즉시 적용 가능한 
+                    'Data Management-First' 전략을 실행합니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center relative z-10">
+                <!-- Strategy 1 -->
+                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:border-cyan-500 transition duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-6 shadow-lg shadow-cyan-500/20">
+                        📊
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-cyan-400">QMS 연계 실전 분석</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        기관 내 실제 훈련성과 데이터(출석, 취업률 등)를 직접 정제하고 분석하여<br>
+                        <strong>'성과 대시보드'</strong> 구축
+                    </p>
+                </div>
+
+                <!-- Strategy 2 -->
+                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:border-violet-500 transition duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-br from-violet-400 to-fuchsia-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-6 shadow-lg shadow-violet-500/20">
+                        🤖
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-violet-400">AI + 노코드 결합</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        엑셀 & Power BI의 한계를 <strong>ChatGPT</strong>로 극복.<br>
+                        프롬프트 엔지니어링을 통한 데이터 전처리 자동화 실습
+                    </p>
+                </div>
+
+                <!-- Strategy 3 -->
+                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:border-emerald-500 transition duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-br from-emerald-400 to-teal-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-6 shadow-lg shadow-emerald-500/20">
+                        📁
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-emerald-400">현장 전이 템플릿</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        수료 즉시 실무 사용 가능한<br>
+                        <strong>'표준 분석 가이드라인 & 템플릿'</strong> 패키지 제공
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Expected Impact -->
+        <section>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="glass-card rounded-2xl shadow-lg p-6 flex flex-col items-center justify-center order-2 md:order-1">
+                    <h3 class="text-lg font-bold text-slate-700 mb-6">교육 전후 기대 효과 분석</h3>
+                    <div class="chart-container">
+                        <canvas id="impactChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="order-1 md:order-2">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-6">기대 효과 및 미래 가치</h2>
+                    <p class="text-lg text-slate-600 mb-8">
+                        데이터 관리 역량을 갖춘 인재는 기업의 기회비용을 획기적으로 절감합니다. 
+                        우리는 '거버넌스 전문 교육기관'으로서 타 기관과 차별화된 브랜드 가치를 확보할 것입니다.
+                    </p>
+                    <ul class="space-y-6">
+                        <li class="flex items-start">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 text-blue-600 font-bold mr-4 text-sm">1</span>
+                            <div>
+                                <h4 class="font-bold text-slate-800">신뢰성(Reliability) 확보</h4>
+                                <p class="text-sm text-slate-500">데이터 품질 오류 감소 및 분석 정확도 향상</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-cyan-100 text-cyan-600 font-bold mr-4 text-sm">2</span>
+                            <div>
+                                <h4 class="font-bold text-slate-800">즉시 전력감 양성</h4>
+                                <p class="text-sm text-slate-500">거버넌스 부재, 자원 부족 등 현업 문제 해결 능력 구비</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 font-bold mr-4 text-sm">3</span>
+                            <div>
+                                <h4 class="font-bold text-slate-800">AI 시대 적응력</h4>
+                                <p class="text-sm text-slate-500">윤리적이고 안전한 AI 및 데이터 활용 능력 내재화</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer / Action Section -->
+        <section class="pb-12 text-center no-print">
+            <div class="max-w-4xl mx-auto bg-white p-10 rounded-3xl shadow-2xl border-2 border-blue-50">
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-4">교육 혁신의 파트너가 되어주세요</h2>
+                <p class="text-slate-600 mb-8">
+                    데이터 관리 중심의 체계적인 커리큘럼에 대해 더 자세히 알아보고 싶으신가요?<br>
+                    아래 버튼을 클릭하여 상세 교육 가이드라인을 확인하거나 자료를 소장하세요.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="http://www.naver.com" target="_blank" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-bold text-lg rounded-2xl shadow-lg shadow-blue-500/30 hover:shadow-cyan-500/40 transform hover:-translate-y-1 transition-all duration-300">
+                        <span>2026 교육과정 상세보기</span>
+                        <span class="ml-3">➔</span>
+                    </a>
+                    <button onclick="window.print()" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-slate-800 text-white font-bold text-lg rounded-2xl shadow-lg shadow-slate-900/30 hover:bg-slate-700 transform hover:-translate-y-1 transition-all duration-300">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                        </svg>
+                        <span>PDF 출력하기</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 text-center border-t border-slate-800 no-print">
+        <div class="max-w-4xl mx-auto px-4">
+            <h3 class="text-white text-xl font-bold mb-4">2026 Data Education Policy</h3>
+            <p class="mb-8 text-sm">
+                본 보고서는 데이터 산업 동향과 최신 연구 결과를 바탕으로 작성되었습니다.<br>
+                분석 기술의 화려함보다 데이터 관리의 견고함을 추구합니다.
+            </p>
+            <p class="text-xs text-slate-600">
+                © 2026 Vocational Training Institute. All rights reserved. | Powered by Chart.js & Tailwind CSS
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Charts -->
+    <script>
+        // --- Utility Function for Label Wrapping ---
+        function formatLabel(str, maxwidth) {
+            if (typeof str !== 'string' || str.length <= maxwidth) return str;
+            var sections = [];
+            var words = str.split(' ');
+            var temp = '';
+            words.forEach(function(item, index) {
+                if (temp.length > 0) {
+                    var concat = temp + ' ' + item;
+                    if (concat.length > maxwidth) {
+                        sections.push(temp);
+                        temp = item;
+                    } else {
+                        temp = concat;
+                    }
+                } else {
+                    temp = item;
+                }
+                if (index === words.length - 1) {
+                    sections.push(temp);
+                }
+            });
+            return sections;
+        }
+
+        const commonTooltip = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    return Array.isArray(label) ? label.join(' ') : label;
+                }
+            }
+        };
+
+        // --- Chart 1: Market Structure ---
+        const marketCtx = document.getElementById('marketChart').getContext('2d');
+        new Chart(marketCtx, {
+            type: 'doughnut',
+            data: {
+                labels: [
+                    formatLabel('데이터 판매 및 제공', 16),
+                    formatLabel('데이터 구축 및 컨설팅', 16),
+                    formatLabel('데이터 처리 및 관리 솔루션', 16)
+                ],
+                datasets: [{
+                    data: [47.6, 34.4, 18.0],
+                    backgroundColor: ['#3b82f6', '#06b6d4', '#8b5cf6'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: commonTooltip
+                },
+                cutout: '60%'
+            }
+        });
+
+        // --- Chart 2: Skill Gap ---
+        const gapCtx = document.getElementById('gapRadarChart').getContext('2d');
+        new Chart(gapCtx, {
+            type: 'radar',
+            data: {
+                labels: [
+                    formatLabel('도구 활용 능력', 16),
+                    formatLabel('데이터 정제 역량', 16),
+                    formatLabel('데이터 품질 관리', 16),
+                    formatLabel('거버넌스 이해', 16),
+                    formatLabel('실제 데이터 경험', 16),
+                    formatLabel('AI 윤리 및 보안', 16)
+                ],
+                datasets: [{
+                    label: '현행 교육 수준',
+                    data: [90, 30, 20, 15, 25, 30],
+                    backgroundColor: 'rgba(239, 68, 68, 0.2)',
+                    borderColor: 'rgb(239, 68, 68)'
+                }, {
+                    label: '산업 요구 수준',
+                    data: [70, 85, 90, 95, 90, 85],
+                    backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                    borderColor: 'rgb(59, 130, 246)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: { suggestedMin: 0, suggestedMax: 100 }
+                }
+            }
+        });
+
+        // --- Chart 3: FAIR Curriculum ---
+        const fairCtx = document.getElementById('fairChart').getContext('2d');
+        new Chart(fairCtx, {
+            type: 'polarArea',
+            data: {
+                labels: [
+                    formatLabel('Findable', 16),
+                    formatLabel('Accessible', 16),
+                    formatLabel('Interoperable', 16),
+                    formatLabel('Reusable', 16),
+                    formatLabel('Analysis', 16)
+                ],
+                datasets: [{
+                    data: [85, 80, 75, 90, 70],
+                    backgroundColor: [
+                        'rgba(59, 130, 246, 0.7)',
+                        'rgba(6, 182, 212, 0.7)',
+                        'rgba(99, 102, 241, 0.7)',
+                        'rgba(139, 92, 246, 0.7)',
+                        'rgba(203, 213, 225, 0.5)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+        // --- Chart 4: Impact Analysis ---
+        const impactCtx = document.getElementById('impactChart').getContext('2d');
+        new Chart(impactCtx, {
+            type: 'bar',
+            data: {
+                labels: [
+                    formatLabel('품질 오류율', 16),
+                    formatLabel('현업 적응 속도', 16),
+                    formatLabel('프로젝트 성공률', 16)
+                ],
+                datasets: [
+                    {
+                        label: '기존 교육',
+                        data: [35, 40, 55],
+                        backgroundColor: '#cbd5e1'
+                    },
+                    {
+                        label: '2026 과정',
+                        data: [85, 90, 88],
+                        backgroundColor: '#3b82f6'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, max: 100 }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
